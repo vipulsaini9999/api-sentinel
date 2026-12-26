@@ -1,0 +1,3 @@
+create table if not exists project (id bigint generated always as identity primary key, name text not null unique);
+create table if not exists endpoint (id bigint generated always as identity primary key, project_id bigint not null references project(id), environment text not null, name text not null, url text not null, status text not null default 'UNKNOWN', latency_ms bigint, checked_at timestamptz);
+create table if not exists check_history (id bigint generated always as identity primary key, endpoint_id bigint not null references endpoint(id), status text not null, latency_ms bigint, checked_at timestamptz not null default now());
